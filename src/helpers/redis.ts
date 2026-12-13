@@ -1,10 +1,10 @@
-import Keyv from '@keyvhq/core';
-import KeyvRedis from '@keyvhq/redis';
+import Keyv from "@keyvhq/core";
+import KeyvRedis from "@keyvhq/redis";
 
-interface RedisConfig {
-  url: string,
-  password?: string,
-  db?: number,
+export interface RedisConfig {
+  url: string;
+  password?: string;
+  db?: number;
 }
 
 export function createRedisClient(redisConfig: RedisConfig, namespace: string): Keyv {
