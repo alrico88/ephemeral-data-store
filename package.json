@@ -47,6 +47,7 @@
     "dev": "pnpm run build -- --watch src",
     "build": "tsup src/index.ts --format cjs,esm --dts --clean",
     "test": "vitest run",
+    "test:docker": "docker compose run --rm test && docker compose down",
     "coverage": "vitest run --coverage",
     "lint": "eslint --cache --fix --ignore-path .gitignore --ext .ts,.js src",
     "docs": "typedoc src/index.ts --readme README.md --gitRevision master",
@@ -63,5 +64,6 @@
     "@keyvhq/redis": "^1.6.26",
     "nanoid": "^4.0.1",
     "string-crypto": "^2.0.2"
-  }
+  },
+  "packageManager": "pnpm@7.33.7+sha512.7afe2410642b39c698df46da4ce5c7231a5cce360698d69f8cf8f42257d40b3e43f231053b07b8de849fd4ffbf4a71ff57b835137777a352388f3d3da747200e"
 }

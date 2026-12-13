@@ -1,7 +1,7 @@
 import Keyv from '@keyvhq/core';
 import KeyvRedis from '@keyvhq/redis';
 
-interface RedisConfig {
+export interface RedisConfig {
   url: string,
   password?: string,
   db?: number,
