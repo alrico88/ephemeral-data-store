@@ -9,9 +9,9 @@ services:
       timeout: 2s
       retries: 10
 
-  # Runs the test suite in a container: `docker compose run --rm test`
+  # Runs the checks and test suite in a container: `docker compose run --rm test`
   test:
-    image: node:18-alpine
+    image: oven/bun:1
     profiles: ["test"]
     working_dir: /app
     volumes:
@@ -22,4 +22,4 @@ services:
     depends_on:
       redis:
         condition: service_healthy
-    command: sh -c "corepack enable && corepack prepare pnpm@7 --activate && pnpm config set store-dir /root/.pnpm-store && pnpm install --frozen-lockfile && pnpm test"
+    command: sh -c "bun install --frozen-lockfile --ignore-scripts && bun run check && bun run test"

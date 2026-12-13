@@ -1,7 +1,7 @@
-import Keyv from '@keyvhq/core';
-import { nanoid } from 'nanoid';
-import { Encryptor } from './helpers/encryption';
-import { createRedisClient, RedisConfig } from './helpers/redis';
+import Keyv from "@keyvhq/core";
+import { nanoid } from "nanoid";
+import { Encryptor } from "./helpers/encryption.js";
+import { createRedisClient, type RedisConfig } from "./helpers/redis.js";
 
 export type { RedisConfig };
 
@@ -14,15 +14,15 @@ export interface Serializer<T> {
 }
 
 export interface DataStoreOptions<T = string> {
-  redis: RedisConfig,
-  namespace: string,
-  encryptionPassword?: string,
-  expirationMs: number,
-  idLength?: number,
+  redis: RedisConfig;
+  namespace: string;
+  encryptionPassword?: string;
+  expirationMs: number;
+  idLength?: number;
   /**
    * Custom serializer for stored values. Defaults to JSON.
    */
-  serializer?: Serializer<T>,
+  serializer?: Serializer<T>;
 }
 
 const jsonSerializer: Serializer<any> = {
@@ -60,7 +60,7 @@ export class EphemeralStore<T = string> {
 
     this.ttl = options.expirationMs;
 
-    this.encryptor = new Encryptor(options.encryptionPassword ?? '');
+    this.encryptor = new Encryptor(options.encryptionPassword ?? "");
 
     this.idLength = options.idLength;
 
